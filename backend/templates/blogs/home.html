@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title> Blog </title>
+{% endblock %}
+
+{% block content %}
+{% with alert=alert %}
+    {% include "components/alert.html"%}
+{% endwith %}
+
+<div class="container py-4">
+    <h2 class="text-muted mb-4">All Blogs</h2>
+    <div class="row g-4">
+        {% for blog in blogs %}
+        <div class="col-12 col-sm-6 col-lg-4 d-flex">
+            <article class="card h-100 w-100">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">{{ blog.title[:10] }}..</h5>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <p class="card-text">
+                        First Published: {{ blog.created_at.strftime('%Y-%m-%d') }}
+                    </p>
+                    <p class="card-text text-muted flex-grow-1">
+                        Content: {{ (blog.content or '')[:60] }}{% if blog.content and blog.content|length > 60 %}...{% endif %}
+                    </p>
+                    <div class="d-flex flex-row flex-wrap gap-2">
+                        <a href="/app/blog/{{ blog.id }}" class="btn btn-outline-success">Read More</a>
+                        <a href="/app/blog/edit/{{ blog.id }}" class="btn btn-outline-success">Edit Blog</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+

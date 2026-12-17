@@ -1,1 +1,62 @@
+{% extends "base.html" %}
 
+{% block title %}
+<title>Create blog · Blog App</title>
+{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-7">
+            <div class="mb-4">
+                <p class="text-muted mb-1">Share something worth reading</p>
+                <h1 class="mb-0">Create a blog</h1>
+            </div>
+
+            {% if errors %}
+            <div class="alert alert-danger" role="alert">
+                <p class="fw-semibold mb-2">Please correct the following:</p>
+                <ul class="mb-0">
+                    {% for error in errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <form method="post" action="{{ url_for('create-blog-form') }}" class="border rounded-3 p-4 shadow-sm">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        class="form-control"
+                        value="{{ title or '' }}"
+                        placeholder="Give your blog a clear title"
+                        required
+                        maxlength="200"
+                    >
+                </div>
+
+                <div class="mb-4">
+                    <label for="content" class="form-label">Content</label>
+                    <textarea
+                        id="content"
+                        name="content"
+                        class="form-control"
+                        rows="10"
+                        placeholder="Write your story here"
+                        required
+                    >{{ content or '' }}</textarea>
+                </div>
+
+                <div class="d-flex flex-column flex-sm-row gap-2 justify-content-end">
+                    <a href="/" class="btn btn-outline-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-success">Publish blog</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+{% endblock %}
