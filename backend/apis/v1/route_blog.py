@@ -24,7 +24,7 @@ def get_blog(id : int , db : Session = Depends(get_db)):
     return blog
 
 @router.get("", response_model=list[ShowBlog], status_code=status.HTTP_200_OK)
-def get_blogs( db : Session = Depends(get_db)):
+def get_all_blogs( db : Session = Depends(get_db)):
     blogs = list_blogs(db=db)
     if not blogs :
         raise HTTPException(detail=f"Blog are not thier" , status_code=status.HTTP_404_NOT_FOUND)
